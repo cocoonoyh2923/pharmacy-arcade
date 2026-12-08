@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pharma Crush 藥理學消消樂</title>
+<style>
+body{margin:0;font-family:"jf open huninn","Microsoft JhengHei",sans-serif;background:#ffe3f1 radial-gradient(#fff 2px,transparent 3px) 0 0/28px 28px;color:#43215c}
+main{max-width:520px;margin:auto;padding:12px}h1{text-align:center;color:#e8368f;text-shadow:0 3px #fff;margin:8px}
+button{font:inherit;color:inherit;border:0;border-radius:16px;padding:9px 12px;margin:3px;background:#fff;box-shadow:0 4px #d59ac8;cursor:pointer}
+.box{background:#fff;border-radius:20px;padding:12px;margin:10px 0;border:3px solid #f5b7da}
+#g{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;background:#7c4fa8;padding:8px;border-radius:20px}
+#g button{aspect-ratio:1;margin:0;padding:0;font-size:24px;overflow:hidden;box-shadow:inset 0 -5px #0002;transition:.25s}
+#g small{display:block;font-size:9px;white-space:nowrap}
+.sel{outline:4px solid #43215c;transform:scale(1.1)}.pop{transform:scale(0) rotate(120deg)}.hint{animation:b .6s infinite alternate}@keyframes b{to{filter:brightness(1.25);transform:scale(.88)}}
+.c0{background:#ff8fab!important}.c1{background:#ffd166!important}.c2{background:#8ce99a!important}.c3{background:#74c0fc!important}.c4{background:#d0a2ff!important}
+</style><main id="m"></main>
+<script>
+const CH=[['W9 腎上腺皮質素',`Hydrocortisone|糖皮質素(效價基準=1)|GR 轉錄調控|替代療法：Addison's disease|過量似 Cushing|腎上腺切除者的補充劑
+Dexamethasone|長效糖皮質素|GR 活性 25–30 倍，C9-F、C16-甲基|強效抗發炎；早產兒肺泡發育|可能使生長與神經發育遲緩|幾乎無礦物皮質素活性
+Prednisone|不活化前驅藥(C11=O)|肝 11β-HSD1 活化成 prednisolone|抗發炎、免疫抑制|突然停藥→腎上腺危象|肝功能差、局部用藥不選它
+Fludrocortisone|礦物皮質素促效劑|MR 活性強(125)|腎上腺功能不全的水電解質失衡|鈉水滯留|最常用的 MR agonist
+Spironolactone|MR 拮抗劑|同時拮抗雄性素受體|高醛固酮症、女性多毛症|男性女乳症、高血鉀|主要靠活性代謝物
+Mifepristone|GR 及 PR 拮抗劑|阻斷黃體素與糖皮質素受體|人工流產；異位 ACTH|終止妊娠|RU-486
+Metyrapone|類固醇合成抑制劑|抑制 11β-hydroxylase|HPA 軸診斷|皮質醇不足、高血壓|測 ACTH 儲備
+Mitotane|腎上腺皮質毒殺藥|作用於皮質粒線體|腎上腺皮質癌|高膽固醇血症、嗜睡|化學性腎上腺切除，DDT 衍生物
+Aminoglutethimide|類固醇合成抑制劑|抑制側鏈裂解酶與 aromatase|Cushing syndrome|血球減少|全部類固醇合成下降
+Ketoconazole|抗真菌藥|抑制 17,20-lyase；高劑量全抑制|抗真菌、抑制類固醇合成|致畸胎|低劑量先擋雄性素`],
+['W10 性荷爾蒙',`Leuprolide|GnRH 持續性 agonist|先升後降，受體去敏感化|荷爾蒙依賴性腫瘤|類停經、男性女乳症|goserelin 同類
+Cetrorelix|GnRH antagonist|直接阻斷 GnRH 受體|抑制過早 LH surge|性荷爾蒙下降|ganirelix 同類
+Anastrozole|Aromatase inhibitor|雄性素無法轉雌激素|停經後 ER+ 乳癌|骨質疏鬆|letrozole、exemestane 同類
+Tamoxifen|SERM|乳房拮抗、子宮內膜致效|乳癌第一線|子宮內膜癌、血栓|不可用於子宮內膜異位
+Raloxifene|SERM(子宮不刺激)|骨致效，乳房與子宮拮抗|兼有骨質疏鬆的乳癌輔助|療效低於 tamoxifen|護骨
+Clomiphene|下視丘雌激素拮抗|解除負回饋→FSH、LH 上升|PCOS、不孕|多胞胎|促排卵
+Fulvestrant|ER 拮抗/降解劑|分解雌激素受體|ER+ 乳癌|骨質疏鬆|受體消失
+Finasteride|5α-reductase 抑制劑|只抑制 type II，減少 DHT|攝護腺肥大|抗雄性素作用|dutasteride 抑制 I+II
+Flutamide|AR 拮抗劑|阻斷雄性素受體|攝護腺癌|嚴重肝毒性|現較少用
+Levonorgestrel|Progestin|抑制 LH surge|事後避孕(120 小時內)|—|1.5 mg`],
+['W10 利尿劑',`Mannitol|滲透型利尿劑|管腔高滲透壓留住水|降腦壓、急性青光眼|肺水腫；禁無尿、心衰、顱內出血|IV 給予
+Acetazolamide|碳酸酐酶抑制劑|作用近曲小管|青光眼、高山症、鹼化尿液|代謝性酸中毒、感覺異常|肝硬化禁用
+Furosemide|Loop 利尿劑|抑制亨耳氏上升支 NKCC2|肺水腫、高血鈣|耳毒性、低血鉀、高尿酸|排鈣；併 aminoglycoside 更傷耳
+Hydrochlorothiazide|Thiazide 利尿劑|抑制遠曲小管 NCC|高血壓、鈣結石|高血糖、高血脂、高尿酸|保鈣
+Amiloride|保鉀利尿劑|直接阻斷 ENaC|Liddle syndrome|高血鉀|triamterene 同類(可致腎結石)
+Eplerenone|選擇性 MR 拮抗劑|比 spironolactone 專一|高血壓|高血鉀|較少性荷爾蒙副作用
+Tolvaptan|V2 受體拮抗劑|減少集尿管 AQP2|低血鈉、SIADH、ADPKD|高血鈉、肝功能異常|勿併 CYP3A4 抑制劑
+Dapagliflozin|SGLT2 抑制劑|葡萄糖與鈉排出、滲透利尿|第二型糖尿病|—|canagliflozin 同類`],
+['W11 免疫藥理',`Cyclosporine|Calcineurin 抑制劑|結合 cyclophilin，阻 IL-2 生成|器官移植排斥|腎毒性、高血壓、牙齦增生|CsA
+Tacrolimus|Macrolide 型 CNI|結合 FKBP-12 抑制 calcineurin|肝腎移植、乾癬外用|糖尿病、腎神經毒性|比 CsA 強
+Sirolimus|mTOR 抑制劑|IL-2 訊號阻斷，停在 G1|移植、血管支架、LAM|高血脂、血小板減少|併 CsA 加重腎毒性
+Mycophenolate|IMPDH 抑制劑|阻淋巴球 de novo GMP|移植、SLE|嗜中性球低下|選擇性好
+Azathioprine|嘌呤抗代謝前驅藥|轉成 6-MP|腎移植、RA|骨髓抑制、肝毒性|併 allopurinol 濃度上升
+Leflunomide|嘧啶合成抑制|抑制 DHODH|類風濕性關節炎|致畸胎、肝毒性|代謝物 teriflunomide 治 MS
+Hydroxychloroquine|抗瘧免疫調節藥|升高溶小體 pH|SLE、RA|不可逆視網膜病變、QT 延長|牛眼狀黃斑病變
+Fingolimod|S1P 受體調節劑|把淋巴球關在淋巴結|多發性硬化症|心搏過緩、AV block、黃斑水腫|Isolation
+Muromonab|抗 CD3 抗體(OKT3)|清除 T 細胞|移植急性排斥|細胞激素釋放症候群|首劑效應
+Basiliximab|抗 CD25 抗體|阻 IL-2 受體|移植誘導治療|過敏、感染|嵌合抗體
+Etanercept|TNF 誘餌受體|攔截 TNF-α|RA|感染風險|-cept；皮下注射
+Anakinra|IL-1 受體拮抗劑|佔住 IL-1 受體|慢性發炎|—|tocilizumab 則抗 IL-6R
+Glatiramer|MBP 類似多肽|誘導 Th2、IL-10|多發性硬化症|—|IFN-β 亦為 MS 一線
+Oprelvekin|重組 IL-11|增加血小板|化療後血小板低下|體液滯留、心房心律不整|國考
+Aldesleukin|重組 IL-2|刺激 T 細胞|腎細胞癌、黑色素瘤|血管滲漏症候群|Filgrastim 為 G-CSF`],
+['W12 化療藥物',`Cyclophosphamide|氮芥烷化劑|CYP450 活化，DNA 交聯|淋巴瘤、乳癌|出血性膀胱炎(acrolein)|MESNA 保護
+Temozolomide|可口服烷化劑|甲基化 G、A|腦瘤|骨髓抑制|可過 BBB
+Cisplatin|鉑類|DNA 股內交聯|睪丸癌、卵巢癌|腎毒性、耳毒性|水化+mannitol；amifostine
+Methotrexate|葉酸類似物|抑制 DHFR|乳癌、RA|骨髓抑制、腎毒性|leucovorin 解救；鹼化尿液
+Mercaptopurine|嘌呤類似物|經 HGPRT 活化|血癌|肝毒性、腹瀉|allopurinol 使毒性增加
+Fluorouracil|嘧啶類似物|FdUMP 抑制 thymidylate synthase|乳癌、大腸癌|骨髓抑制|capecitabine 為口服前驅藥
+Cytarabine|胞嘧啶核苷類似物|Ara-CTP 抑制 DNA 延長(S 期)|血癌|骨髓抑制、口腔炎|deaminase↑→抗藥
+Doxorubicin|Anthracycline|抑制 Topo II、產生自由基|乳癌、淋巴瘤|心臟毒性|dexrazoxane 保護
+Bleomycin|醣肽抗生素|自由基切斷 DNA(G2 期)|何杰金氏瘤|肺纖維化|Fe²⁺ 複合物
+Vincristine|長春花生物鹼|阻止微管聚合(M 期)|CHOP 療法|周邊神經病變|vinblastine 偏骨髓抑制
+Paclitaxel|紫杉醇類|穩定微管、阻止解聚|卵巢癌|嗜中性球低下、神經病變|M 期
+Etoposide|鬼臼毒素類|抑制 Topo II|化療組合 BEP|掉髮、血液毒性|S 末–G2
+Irinotecan|喜樹鹼類|抑制 Topo I|大腸直腸癌|嚴重腹瀉|代謝物 SN-38
+Asparaginase|酵素藥|耗盡血中 asparagine|兒童急性白血病|過敏性休克|腫瘤缺合成酶
+Hydroxyurea|尿素類似物|抑制 ribonucleotide reductase|CML、黑色素瘤|骨髓抑制|S 期專一
+Mitomycin|生物還原型烷化抗生素|還原後交聯 DNA|腫瘤|嚴重骨髓抑制、腎毒性|actinomycin D 則嵌入抑制轉錄`],
+['W13 抗藥性與標靶',`Trastuzumab|抗 HER2 抗體|阻斷 HER2|HER2+ 乳癌|心肌病變|併 doxorubicin 更傷心；pertuzumab 同標的
+Cetuximab|抗 EGFR 抗體|阻斷 EGFR1|大腸直腸癌、頭頸癌|皮疹|RAS 突變者無效
+Rituximab|抗 CD20 抗體|ADCC、CDC、凋亡|B 細胞非何杰金淋巴瘤|血球低下|第一個抗癌抗體
+Gefitinib|EGFR TKI|抑制 EGFR 激酶|非小細胞肺癌|易生抗藥性|-tinib
+Imatinib|BCR-ABL TKI|抑制融合激酶|CML、GIST|水腫、肝毒性|dasatinib 同類
+Bortezomib|蛋白酶體抑制劑|垃圾蛋白堆積|血液腫瘤(見注意事項)|感覺神經病變|-zomib
+Bevacizumab|抗 VEGF-A 抗體|抑制血管新生|轉移性大腸癌|出血、穿孔、高血壓|傷口難癒合
+Sunitinib|VEGFR/PDGFR TKI|小分子抗血管新生|腎癌、GIST|—|sorafenib 類似
+Pembrolizumab|抗 PD-1 抗體|解除 T 細胞煞車|癌症免疫療法|免疫相關肺炎、結腸炎|nivolumab 同類
+Atezolizumab|抗 PD-L1 抗體|結合腫瘤的 PD-L1|癌症免疫療法|免疫相關副作用|avelumab、durvalumab 同類
+Ipilimumab|抗 CTLA-4 抗體|讓 B7 改接 CD28|癌症免疫療法|免疫相關副作用|作用在 T 細胞`],
+['W14 毒理學',`NAC|解毒劑|補充 glutathione|acetaminophen 中毒|—|清除 NAPQI
+Atropine|抗膽鹼解毒劑|競爭 ACh 受體|有機磷中毒|不影響 NM 受體|併 pralidoxime
+Pralidoxime|AChE 再活化劑|移除酵素上的磷酸基|有機磷中毒|carbamate 效果未證實|2-PAM
+Fomepizole|酒精去氫酶抑制劑|阻止毒性代謝物生成|甲醇、乙二醇中毒|—|ethanol 亦可
+Flumazenil|BZD 受體拮抗劑|擋住 BZD 結合位|benzodiazepine 過量|—|解鎮靜
+Naloxone|鴉片受體拮抗劑|競爭鴉片受體|嗎啡中毒|作用短需重複給|麻醉性止痛劑解毒
+Glucagon|胜肽解毒劑|繞過 β 受體增強心臟|β-blocker 過量|—|心跳與收縮力上升
+Deferoxamine|鐵螯合劑|螯合鐵|鐵中毒|—|deferasirox 同類
+Penicillamine|銅螯合劑|螯合銅|Wilson disease|—|銅
+Dimercaprol|脂溶性螯合劑|螯合 As、Hg、Pb|重金屬中毒|可使金屬再分布到 CNS|肌肉注射；succimer 較水溶
+EDTA|胞外金屬螯合劑|螯合二、三價金屬|鉛中毒|需用鈣鹽以免低血鈣|CaNa2EDTA
+Paraquat|雙吡啶除草劑|大量自由基|(毒物)活性碳吸附|肺纖維化|最致命農藥
+CO|空氣汙染物|與血紅素親和力為 O2 的 220 倍|(毒物)高壓氧治療|缺氧、神經毒性|移離現場
+Benzene|芳香烴溶劑|CNS 抑制、骨髓毒性|(毒物)工業原料|白血病|甲苯較安全`]];
+// 章節|題目|答案|干擾1|干擾2|干擾3
+const BQ=`0|模擬：肝功能不全者應避免哪個前驅藥？|Prednisone|Hydrocortisone|Dexamethasone|Fludrocortisone
+0|模擬：用來評估 HPA 軸 ACTH 儲備？|Metyrapone|Mitotane|Spironolactone|Mifepristone
+1|112 改：作用於雌激素受體的乳癌輔助藥？|Tamoxifen|Progesterone|Ketoconazole|Danazol
+1|107：何者是雌激素受體拮抗劑(降解受體)？|Fulvestrant|Flutamide|Anastrozole|Leuprolide
+2|模擬：併用 aminoglycoside 耳毒性增加？|Furosemide|Amiloride|Acetazolamide|Tolvaptan
+2|模擬：治療高山症？|Acetazolamide|Mannitol|Spironolactone|Hydrochlorothiazide
+3|課堂題：MS 復發時「不適合」的藥？|Tofacitinib|Teriflunomide|Fingolimod|Glatiramer
+4|114：抑制 thymidylate synthase？|Fluorouracil|Methotrexate|Cytarabine|Vincristine
+4|114：需併 dexrazoxane 護心？|Epirubicin|Cisplatin|Cyclophosphamide|Methotrexate
+4|113：CHOP 中 M 期專一藥？|Vincristine|Doxorubicin|Cyclophosphamide|Prednisone
+4|114：腎毒性最強？|Carboplatin|Dacarbazine|Temozolomide|Mechlorethamine
+5|115：HER2 抗體？|Pertuzumab|Bevacizumab|Necitumumab|Panitumumab
+5|113：「不是」經 EGFR 抗癌？|Imatinib|Erlotinib|Osimertinib|Cetuximab
+5|111：腫瘤表現何者抑制免疫？|PD-L1|CD28|PD-1|CTLA-4
+6|模擬：乙二醇中毒解毒？|Fomepizole|Flumazenil|Naloxone|NAC
+6|模擬：Wilson disease 解毒？|Penicillamine|Deferoxamine|EDTA|Atropine`.split('\n').map(s=>s.split('|'));
+const MISS=['腎上腺構造/生理、HPA 軸、Addison 與 Cushing 完整比較、糖皮質素代謝與臨床禁忌清單、Trilostane、methylprednisolone','兩細胞系統、月經週期、PCOS 機轉、更年期、荷爾蒙補充與避孕藥完整內容','腎臟生理、遺傳疾病(Bartter、Gitelman)、腎自泌素、demeclocycline','免疫疾病、TH1/TH2、過敏分型、疫苗與被動免疫、其他生物製劑、infliximab 等','癌症總論、細胞週期、合併療法表、ifosfamide、其他烷化劑、gemcitabine、arsenic trioxide 等','抗藥性機轉(本章僅藥物卡未含)、藥物交互作用、乳癌分型、CAR-T、ADC、疫苗、細胞激素','空汙 SO2/NO2/O3、農藥、環境汙染物、鉛砷汞症狀、中毒處理 ABCD、其他解毒劑'];
+const L=['藥名','分類','機轉','適應症','副作用/禁忌','考點/比較'],IC=['🍓','🍋','🍀','🫐','🍇'];
+let S={m:{},due:{},bad:{},st:{}};try{S=JSON.parse(localStorage.pc)||S}catch(e){}
+const save=()=>{try{localStorage.pc=JSON.stringify(S)}catch(e){}};
+const C=CH.flatMap((c,i)=>c[1].split('\n').map(s=>{const f=s.split('|');return{n:f[0],f,c:i}}));
+const $=id=>document.getElementById(id),show=h=>{$('m').innerHTML=h;scrollTo(0,0)},rnd=n=>Math.random()*n|0,mix=a=>a.sort(()=>Math.random()-.5);
+const btn=(t,f)=>`<button onclick="${f}">${t}</button>`,home=btn('🏠 地圖','map()');
+let au;function beep(f){try{au=au||new AudioContext;const o=au.createOscillator(),g=au.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,au.currentTime);g.gain.exponentialRampToValueAtTime(.001,au.currentTime+.2);o.connect(g).connect(au.destination);o.start();o.stop(au.currentTime+.2)}catch(e){}}
+const card=c=>`<div class="box">${c.f.map((v,i)=>`<div><b>${L[i]}</b>：${v}</div>`).join('')}</div>`;
+function mark(n,ok){S.m[n]=Math.max(0,Math.min(5,(S.m[n]||0)+(ok?1:-1)));S.due[n]=Date.now()+(ok?[1,10,60,1440,4320,10080][S.m[n]]*6e4:0);if(!ok)S.bad[n]=(S.bad[n]||0)+1;save()}
+const groups=i=>{const a=C.filter(c=>c.c==i),r=[];for(let k=0;k<a.length;k+=5){let g=a.slice(k,k+5);if(g.length<5)g=a.slice(-5);r.push(g)}return r};
+const pct=a=>Math.round(a.reduce((s,c)=>s+(S.m[c.n]||0),0)/a.length*20);
+function map(){G=null;show('<h1>🍬 Pharma Crush<br>藥理學消消樂</h1><div class="box">照提示消除正確的藥。消錯不扣分，會告訴你為什麼。新手請先按「教學」。</div>'+CH.map((c,i)=>{const a=C.filter(x=>x.c==i),gs=groups(i);return `<div class="box"><b>${c[0]}</b><br>熟練度 ${pct(a)}%　過關 ${[...gs.keys(),'B'].filter(k=>S.st[i+'-'+k]).length}/${gs.length+1}<br>${gs.map((g,k)=>btn(`教學${k+1}`,`learn(${i},${k})`)+btn(`消消樂${k+1} ${'⭐'.repeat(S.st[i+'-'+k]||0)}`,`play(${i},${k})`)+btn(`配對${k+1}`,`pair(${i},${k})`)).join('<br>')}<br>${btn('👾 BOSS '+'⭐'.repeat(S.st[i+'-B']||0),`boss(${i})`)}</div>`}).join('')+btn('🔁 弱點複習','review()')+btn('📊 弱點分析','stats()')+btn('✅ 覆蓋清單','cover()'))}
+function learn(i,k){const g=groups(i)[k];show(home+`<h1>認識 5 顆糖果</h1><div class="box">每種顏色＋圖案代表一個藥。先看過就好，不用背。</div>`+g.map((c,j)=>`<div class="box c${j}">${IC[j]}</div>`+card(c)).join('')+btn('開始消除 ▶',`play(${i},${k})`))}
+let G;
+function start(o){G=Object.assign({ok:0,miss:0,sel:null,busy:0,msg:'點兩顆相鄰糖果交換，三連消除。'},o);fill();next()}
+const play=(i,k)=>start({id:i+'-'+k,t:groups(i)[k],goal:10});
+function review(){const w=[...C].sort((a,b)=>((S.m[a.n]||0)-(S.bad[a.n]||0)+(S.due[a.n]>Date.now()?9:0))-((S.m[b.n]||0)-(S.bad[b.n]||0)+(S.due[b.n]>Date.now()?9:0)));const seen=w.filter(c=>c.n in S.m);if(seen.length<5)return alert('先玩過至少 5 個藥，才有弱點可以複習。');start({id:'R',t:seen.slice(0,5),goal:10})}
+function boss(i){const q=mix(BQ.filter(x=>+x[0]==i));start({id:i+'-B',q,goal:q.length,t:[]});}
+function fill(){do{G.b=Array.from({length:36},()=>rnd(5))}while(runs().size)}
+function runs(){const b=G.b,s=new Set;for(let i=0;i<36;i++)for(const d of[1,6]){if(d==1?i%6>3:i>23)continue;if(b[i]!=null&&b[i]==b[i+d]&&b[i]==b[i+2*d])s.add(i).add(i+d).add(i+2*d)}return s}
+const swap=(a,b)=>{[G.b[a],G.b[b]]=[G.b[b],G.b[a]]};
+function find(t){for(let a=0;a<36;a++)for(const d of[1,6]){const b=a+d;if(b>35||(d==1&&a%6==5))continue;swap(a,b);const ok=[...runs()].some(i=>G.b[i]==t);swap(a,b);if(ok)return[a,b]}}
+function next(){
+if(G.ok>=G.goal)return win();
+if(G.q){const q=G.q[G.ok],o=mix(q.slice(2));G.t=[...o,'⭐加油'].map(n=>({n,f:[n]}));G.a=o.indexOf(q[2]);G.clue=q[1]}
+else{const now=Date.now(),w=G.t.map((c,j)=>[j,Math.random()+((S.due[c.n]||0)<now?1:0)+(5-(S.m[c.n]||0))/3+(j==G.a?-9:0)]).sort((x,y)=>y[1]-x[1]);G.a=w[0][0];const c=G.t[G.a],f=1+rnd(5),k=c.f[f]=='—'?2:f;G.clue=`【${L[k]}】${c.f[k]}`}
+while(!find(G.a))fill();draw()}
+function draw(){const c=G.t[G.a],lv=G.q?3:S.m[c.n]||0,h=lv<1?find(G.a):[];
+show(home+`<div class="box">${G.q?'👾 BOSS HP '+'❤️'.repeat(G.goal-G.ok):'進度 '+G.ok+'/'+G.goal}<h3>${G.clue}</h3>${lv<1?'新手提示：消 '+IC[G.a]+' '+c.n:lv<3?'圖案提示：'+IC[G.a]:'靠記憶找出正確糖果！'}</div><div id="g">${G.b.map((v,i)=>`<button class="c${v} ${i==G.sel?'sel':''} ${h.includes(i)?'hint':''}" onclick="tap(${i})">${IC[v]}<small>${G.t[v].n}</small></button>`).join('')}</div><div class="box" aria-live="polite">${G.msg}</div>${G.q?'':'<details><summary>📖 免費知識卡'+(lv>2?'(先試著回想再看)':'')+'</summary>'+G.t.map((c,j)=>IC[j]+card(c)).join('')+'</details>'}`)}
+async function tap(i){const g=G;if(g.busy)return;const a=g.sel;if(a==null||!(Math.abs(a-i)==6||(Math.abs(a-i)==1&&(a/6|0)==(i/6|0)))){g.sel=a==i?null:i;return draw()}
+g.sel=null;swap(a,i);let r=runs();if(!r.size){swap(a,i);g.msg='這樣沒有三連，換一步試試。';beep(180);return draw()}
+g.busy=1;const hit=[...r].some(x=>g.b[x]==g.a),got=g.t[g.b[[...r][0]]],c=g.t[g.a];let combo=0;
+while(r.size){draw();combo++;r.forEach(x=>$('g').children[x].classList.add('pop'));beep(350+combo*130);await new Promise(f=>setTimeout(f,320));if(G!==g)return;
+for(let x=0;x<6;x++){const col=[0,1,2,3,4,5].filter(y=>!r.has(y*6+x)).map(y=>g.b[y*6+x]);while(col.length<6)col.unshift(rnd(5));col.forEach((v,y)=>g.b[y*6+x]=v)}r=runs()}
+g.busy=0;const q=g.q&&g.q[g.ok],name=q?q[2]:c.n,k=C.find(x=>x.n==name);
+if(hit){g.ok++;if(k)mark(name,1);g.msg=`✨ 答對：${name}${combo>1?'　連擊 x'+combo+'！':''}${k?'<br>考點：'+k.f[5]:''}`;next()}
+else{g.miss++;if(k)mark(name,0);else{S.bad[name]=(S.bad[name]||0)+1;save()}g.msg=`💡 沒關係！答案是 <b>${name}</b>${k?'：'+k.f[1]+'，'+k.f[2]:''}。${got.f[1]?`<br>你消的 ${got.n} 是「${got.f[1]}」。`:''}`;while(!find(g.a))fill();draw()}}
+function win(){const s=G.miss==0?3:G.miss<4?2:1;if(G.id!='R')S.st[G.id]=Math.max(s,S.st[G.id]||0);save();[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f),i*150));show(`<h1>🎉 過關！<br>${'⭐'.repeat(s)}</h1><div class="box">獎勵：${s==3?'👑 完美藥師皇冠':'🍭 知識棒棒糖'}<br>提示次數用掉的錯誤：${G.miss}。隔一段時間回來複習，記得更牢。</div>`+home+btn('🔁 弱點複習','review()'))}
+function pair(i,k){const g=groups(i)[k];let sel=null,n=0;const right=mix([...g.keys()]);show(home+`<h1>配對：藥名 ↔ 適應症</h1><div id="msg" class="box">先點藥名，再點用途。</div>`+g.map((c,j)=>`<button id="a${j}" class="c${j}">${c.n}</button>`).join('')+'<hr>'+right.map(j=>`<button id="b${j}" style="display:block">${g[j].f[3]}</button>`).join(''));
+g.forEach((c,j)=>{$('a'+j).onclick=()=>{sel=j;$('msg').textContent='選了 '+c.n};$('b'+j).onclick=()=>{if(sel==null)return;const ok=g[sel].f[3]==c.f[3];mark(g[sel].n,ok);beep(ok?700:200);if(ok){$('a'+sel).remove();$('b'+j).remove();sel=null;$('msg').textContent=++n==5?'全部配對完成 🎉':'配對成功！'}else $('msg').textContent=`💡 ${g[sel].n} 用於：${g[sel].f[3]}`}})}
+function stats(){const w=C.filter(c=>S.bad[c.n]||c.n in S.m).sort((a,b)=>(S.m[a.n]||0)-(S.m[b.n]||0)||(S.bad[b.n]||0)-(S.bad[a.n]||0));show(home+'<h1>弱點與錯題</h1>'+CH.map((c,i)=>`<div>${c[0]}：${pct(C.filter(x=>x.c==i))}%</div>`).join('')+(w.length?w.map(c=>`<details class="box"><summary>${c.n}　熟練 ${S.m[c.n]||0}/5　錯 ${S.bad[c.n]||0}</summary>${card(c)}</details>`).join(''):'<div class="box">還沒有紀錄，先玩一關吧。</div>')+btn('🔁 複習弱點','review()'))}
+function cover(){show(home+'<h1>考試範圍覆蓋清單</h1><div class="box">這是精簡第一版，<b>尚未涵蓋全部講義</b>。⬜ 的部分請另外讀。</div>'+CH.map((c,i)=>`<div class="box"><b>${c[0]}</b><br>✅ 已入遊戲：${C.filter(x=>x.c==i).map(x=>x.n).join('、')}<br>⬜ 未完整收錄：${MISS[i]}</div>`).join('')+`<div class="box"><b>⚠️ 需向老師或原講義確認</b><br>• W14 PDF 文字層有錯字(如「不」變「可」)，圖表未逐一核對。<br>• W10、W13 以文字擷取閱讀，圖片內容未辨識。<br>• W11 Fingolimod 表格標題誤植為 Hydroxychloroquine。<br>• W11 表格把 adalimumab 列為抗受體抗體；一般藥理學認為它是抗 TNF-α 抗體。<br>• W13 寫 bortezomib 治 ALL；常見核准適應症是 multiple myeloma。<br>• 部分干擾性欄位(如 mitomycin 適應症、部分副作用)講義未詳述，為概括或一般知識補充。</div>`)}
+map();
+</script></html>
